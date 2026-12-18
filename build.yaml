@@ -23,3 +23,14 @@ include:
   - board: xiao_ble//zmk
     shield: kommanddeck_dongle
     artifact-name: kommanddeck_dongle_noscreen
+  - board: nice_nano//zmk
+    shield: chocofi_left
+  - board: nice_nano//zmk
+    shield: chocofi_right
+  - board: xiao_ble//zmk
+    shield: chocofi_dongle
+    artifact-name: chocofi_dongle_noscreen
+  - board: nice_nano//zmk
+    shield: settings_reset
+  - board: xiao_ble//zmk
+    shield: settings_reset
