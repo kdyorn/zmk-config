@@ -34,6 +34,6 @@ include:
     shield: settings_reset
   - board: xiao_ble//zmk
     shield: settings_reset
-    board: xiao_ble//zmk
+  - board: xiao_ble//zmk
     shield: chocofi_dongle prospector_adapter
     
