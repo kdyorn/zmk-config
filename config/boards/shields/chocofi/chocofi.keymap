@@ -1,16 +1,63 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
+#define BASE 0
+#define SYM  1   // blue  - mo1
+#define EDIT 2   // green - mo2
+#define NUM  3   // red   - mo3
+
 / {
+    behaviors {
+        // tap = Space, hold = Enter
+        spc_ent: space_enter {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        base_layer {
             bindings = <
                 &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U &kp I     &kp O   &kp P
                 &kp A &kp S &kp D &kp F &kp G   &kp H &kp J &kp K     &kp L   &kp SEMI
                 &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                          &kp LCTRL &kp SPACE &kp LSHFT   &kp RET &kp BSPC &kp RALT
+                          &mo NUM &mo SYM &spc_ent RET SPACE   &kp BSPC &kp LSHFT &mo EDIT
+            >;
+        };
+
+        // blue: Esc/Tab/Caps, brackets and symbols, Delete
+        sym_layer {
+            bindings = <
+                &kp ESC  &none &none &kp LBRC &kp LBKT   &kp RBKT &kp RBRC  &none    &none   &none
+                &kp TAB  &none &none &kp MINUS &kp LPAR  &kp RPAR &kp UNDER &none    &none   &none
+                &kp CAPS &none &none &none    &kp EQUAL  &kp PLUS &kp SQT   &kp DQT  &none   &none
+                                &trans &trans &trans     &kp DEL  &trans    &trans
+            >;
+        };
+
+        // green: Ctrl/Alt on left thumbs, edit shortcuts, Win+arrow snaps
+        edit_layer {
+            bindings = <
+                &kp TILDE  &none      &none      &none      &none        &none &none        &kp LG(UP)   &none         &none
+                &kp LC(A)  &none      &none      &none      &none        &none &kp LG(LEFT) &kp LG(DOWN) &kp LG(RIGHT) &none
+                &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(Y)     &none &none        &none        &none         &none
+                                      &kp LALT   &kp LCTRL  &trans         &trans &trans      &trans
+            >;
+        };
+
+        // red: numbers, plain arrows, Print Screen
+        num_layer {
+            bindings = <
+                &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &none &none    &kp UP   &none     &kp PSCRN
+                &kp N6 &kp N7 &kp N8 &kp N9 &kp N0   &none &kp LEFT &kp DOWN &kp RIGHT &none
+                &none  &none  &none  &none  &none    &none &none    &none    &none     &none
+                              &trans &trans &trans   &trans &trans   &trans
             >;
         };
     };
