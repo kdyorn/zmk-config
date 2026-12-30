@@ -35,7 +35,7 @@
             label = "CODE";
             bindings = <
                 &kp TILDE &kp F2    &kp DEL   &kp LBRC  &kp LBKT    &kp RBKT &kp RBRC  &none    &none &none
-                &kp LC(A) &kp F7    &kp EQUAL &kp MINUS &kp LPAR    &kp RPAR &kp UNDER &kp RET  &none &none
+                &kp LC(A) &kp F7    &kp EQUAL &kp MINUS &kp LPAR    &kp RPAR &kp UNDER &kp RET  &none &studio_unlock
                 &kp LC(Z) &kp LC(X) &kp LC(C) &kp LC(V) &kp LC(Y)   &kp PLUS &kp SQT  &kp DQT  &kp PIPE &kp BSLH
                                     &trans &trans &trans            &trans &trans &trans
             >;
